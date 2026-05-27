@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neutronx"
+version = "0.1.0"
+description = "Functional helper library for PySpark jobs running on on-prem Kubernetes data platforms."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Data Platform Team" }]
+license = { text = "MIT" }
+dependencies = [
+  "requests>=2.31.0",
+  "minio>=7.2.0",
+  "confluent-kafka>=2.3.0",
+  "pymongo>=4.6.0",
+  "kubernetes>=29.0.0",
+  "pyhive[hive]>=0.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.5.0",
+  "build>=1.2.0",
+]
+openmetadata = [
+  "openmetadata-ingestion>=1.6.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
